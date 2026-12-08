@@ -9,6 +9,7 @@ import {
 } from "fastify-type-provider-zod";
 import { auth } from "./lib/auth";
 import { fromNodeHeaders } from "better-auth/node";
+import fastifyApiReference from "@scalar/fastify-api-reference";
 
 const app = Fastify({
   logger: true,
@@ -26,6 +27,24 @@ await app.register(import("@fastify/swagger"), {
     },
   },
   transform: jsonSchemaTransform,
+});
+
+await app.register(fastifyApiReference, {
+  routePrefix: "/docs",
+  configuration: {
+    sources: [
+      {
+        title: "Minha API",
+        slug: "minha-api",
+        url: "/swagger.json",
+      },
+      {
+        title: "Auth API",
+        slug: "auth-api",
+        url: "/api/auth/open-api/generate-schema",
+      },
+    ],
+  },
 });
 
 app.withTypeProvider<ZodTypeProvider>().route({
