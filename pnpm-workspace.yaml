@@ -1,0 +1,9 @@
+allowBuilds:
+  '@prisma/engines': false
+  esbuild: false
+  prisma: false
+minimumReleaseAgeExclude:
+  - '@prisma/composer-cli@0.42.0'
+  - '@prisma/composer-prisma-cloud@0.42.0'
+  - '@prisma/composer@0.42.0'
+  - prisma@8.0.0-rc.42

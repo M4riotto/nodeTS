@@ -1,0 +1,24 @@
+{
+  "name": "nodets",
+  "version": "1.0.0",
+  "description": "API com node, ts, swapper e scalla",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx --watch src/index.ts"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [],
+  "author": "vitor mariotto",
+  "license": "ISC",
+  "dependencies": {
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
