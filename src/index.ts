@@ -37,6 +37,11 @@ app.withTypeProvider<ZodTypeProvider>().route({
   },
 });
 
+await app.register(import("@fastify/cors"), {
+  origin: process.env.CORS_ORIGIN,
+  credentials: true,
+});
+
 app.withTypeProvider<ZodTypeProvider>().route({
   method: "GET",
   url: "/",
